@@ -15,25 +15,27 @@
         nav { background: #1a252f; padding: 1rem; text-align: center; position: sticky; top: 0; z-index: 100; }
         nav a { color: #fff; text-decoration: none; margin: 0 15px; font-weight: bold; }
         nav a:hover { color: var(--secondary); }
-        .tags { margin: 10px 0; }
-        .tag { display: inline-block; background: #e1e4e8; color: var(--primary); font-size: 0.75rem; padding: 3px 8px; border-radius: 12px; margin-right: 5px; font-weight: bold; }
-        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem; }
-        .card .btn-group a { margin-top: 0; } /* sovrascrive il margine del pulsante base */
-        .btn-outline { background: transparent !important; color: var(--secondary) !important; border: 1px solid var(--secondary); }
-        .btn-outline:hover { background: var(--secondary) !important; color: #fff !important; }
 
         /* main container */
         main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
         section { background: #fff; padding: 2rem; margin-bottom: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); scroll-margin-top: 80px; }
         h2 { border-bottom: 3px solid var(--secondary); padding-bottom: 0.5rem; display: inline-block; }
 
-        /* projects grid */
+        /* projects grid & cards */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-        .card { border: 1px solid #e1e4e8; padding: 1.5rem; border-radius: 8px; transition: transform 0.2s, box-shadow 0.2s; }
+        .card { display: flex; flex-direction: column; border: 1px solid #e1e4e8; padding: 1.5rem; border-radius: 8px; transition: transform 0.2s, box-shadow 0.2s; }
         .card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
         .card h3 { margin-top: 0; color: var(--primary); }
         .card a { display: inline-block; margin-top: 1rem; padding: 0.5rem 1rem; background: var(--secondary); color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.9rem; }
         .card a:hover { background: #2980b9; }
+
+        /* tags & buttons */
+        .tags { margin: auto 0 1rem 0; padding-top: 10px; }
+        .tag { display: inline-block; background: #e1e4e8; color: var(--primary); font-size: 0.75rem; padding: 3px 8px; border-radius: 12px; margin-right: 5px; margin-bottom: 5px; font-weight: bold; }
+        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+        .card .btn-group a { margin-top: 0; }
+        .btn-outline { background: transparent !important; color: var(--secondary) !important; border: 1px solid var(--secondary); }
+        .btn-outline:hover { background: var(--secondary) !important; color: #fff !important; }
 
         /* footer */
         footer { text-align: center; padding: 2rem; background: var(--primary); color: #ccc; margin-top: 2rem; }
@@ -43,39 +45,20 @@
 
     <header>
         <h1>Andrea Claudio Grasso</h1>
-        <p>Data Scientist / Machine Learning Engineer / AI Engineer </p>
+        <p>Data Engineer / Data Scientist</p>
     </header>
 
     <nav>
         <a href="#about">About Me</a>
-        <a href="#ai-ml">AI & Generative Models</a>
         <a href="#data-analysis">Data Analysis & Engineering</a>
+        <a href="#ai-ml">AI & Generative Models</a>
     </nav>
 
     <main>
         <section id="about">
-            <section id="about">
             <h2>About Me</h2>
-            <p>Data Scientist with 2 years of experience delivering Artificial Intelligence and Deep Learning solutions. Currently focusing on the hands-on implementation of LLM architectures, RAG, and Agentic AI.</p>
-            <p>Blending a robust analytical foundation (ongoing Master’s degree in Data Science) with a proven ability to rapidly iterate according to Enterprise client requirements.</p>
-        </section>
-        </section>
-
-        <section id="ai-ml">
-            <h2>AI & Generative Models</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>MCP Human-in-the-Loop Agent</h3>
-                    <p>A lightweight, robust Model Context Protocol (MCP) server implementation designed to mitigate the "Agentic Loss of Control" risk in LLM-driven environments.</p>
-                    <a href="https://github.com/AndreaGrasso940/mcp-human-in-the-loop-agent" target="_blank">View on GitHub</a>
-                </div>
-                
-                <div class="card">
-                    <h3>FinanceQuery_AI — Local AI Financial Analyst</h3>
-                    <p>Local AI financial analyst — privacy-first, zero math hallucinations. Upload your Excel and chat with your data. Powered by Ollama + Llama 3.2</p>
-                    <a href="https://github.com/AndreaGrasso940/FinanceQuery_AI" target="_blank">View on GitHub</a>
-                </div>
-            </div>
+            <p>Data Engineer & MSc Candidate in Data Science with ~2 years of experience designing scalable ETL/ELT pipelines, cloud data architectures, and analytics-ready datasets using Python, SQL, and AWS.</p>
+            <p>Experienced in building end-to-end Medallion architectures, ensuring data quality, and structuring reliable data foundations for Business Intelligence, Machine Learning, and Agentic AI / RAG applications.</p>
         </section>
 
         <section id="data-analysis">
@@ -105,7 +88,7 @@
                 <div class="card">
                     <h3>Unsupervised Analysis on Breast Cancer</h3>
                     <p>An exploratory data analysis and unsupervised machine learning project focusing on breast cancer datasets.</p>
-                    <br><br><br>
+                    
                     <div class="tags">
                         <span class="tag">R</span>
                         <span class="tag">Unsupervised Learning</span>
@@ -116,6 +99,27 @@
                     </div>
                 </div>
 
+            </div>
+        </section>
+
+        <section id="ai-ml">
+            <h2>AI & Generative Models</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>MCP Human-in-the-Loop Agent</h3>
+                    <p>A lightweight, robust Model Context Protocol (MCP) server implementation designed to mitigate the "Agentic Loss of Control" risk in LLM-driven environments.</p>
+                    <div class="btn-group">
+                        <a href="https://github.com/AndreaGrasso940/mcp-human-in-the-loop-agent" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>FinanceQuery_AI — Local AI Financial Analyst</h3>
+                    <p>Local AI financial analyst — privacy-first, zero math hallucinations. Upload your Excel and chat with your data. Powered by Ollama + Llama 3.2</p>
+                    <div class="btn-group">
+                        <a href="https://github.com/AndreaGrasso940/FinanceQuery_AI" target="_blank">View on GitHub</a>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
